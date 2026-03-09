@@ -1,0 +1,18 @@
+name: Sync Invoice Contract
+
+on:
+  push:
+    paths: ['project_apollo/invoice.yml']
+    branches: [main]
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify claude-dbt
+        run: |
+          curl -X POST \
+            -H "Authorization: token ${{ secrets.CLAUDE_DBT_DISPATCH_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/AdamE87/claude-dbt/dispatches \
+            -d '{"event_type":"invoice-contract-updated"}'
